@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Jasa Gaming & Lainnya</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #000000, #222222, #000000);
+            color: #ffffff;
+            min-height: 100vh;
+            padding: 20px;
+            line-height: 1.6;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        /* Header Styles */
+        header {
+            text-align: center;
+            padding: 30px 0;
+            margin-bottom: 30px;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        header::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(45deg, rgba(255,255,255,0.1) 0%, transparent 50%, rgba(255,255,255,0.1) 100%);
+            pointer-events: none;
+        }
+        
+        .logo {
+            max-width: 250px;
+            margin: 0 auto 20px;
+            display: block;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(255, 255, 255, 0.1);
+            transition: transform 0.3s;
+        }
+        
+        .logo:hover {
+            transform: scale(1.03);
+        }
+        
+        h1 {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+            background: linear-gradient(to right, #fff, #ccc, #fff);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-shadow: 0 2px 4px rgba(0, 0, 0, 0.5);
+            letter-spacing: 1px;
+        }
+        
+        .tagline {
+            font-size: 1.2rem;
+            color: #cccccc;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+        
+        /* Product Grid */
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            gap: 25px;
+            margin-bottom: 40px;
+        }
+        
+        .product-card {
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 15px;
+            overflow: hidden;
+            transition: transform 0.3s, box-shadow 0.3s;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .product-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.3);
+            border-color: rgba(255, 255, 255, 0.2);
+            background: rgba(255, 255, 255, 0.08);
+        }
+        
+        .product-image {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        .product-info {
+            padding: 20px;
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .product-title {
+            font-size: 1.4rem;
+            margin-bottom: 10px;
+            color: #ffffff;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            padding-bottom: 10px;
+        }
+        
+        .product-description {
+            color: #cccccc;
+            margin-bottom: 15px;
+            font-size: 0.95rem;
+            line-height: 1.5;
+            flex-grow: 1;
+        }
+        
+        .product-price {
+            font-size: 1.2rem;
+            font-weight: bold;
+            color: #ffffff;
+            display: inline-block;
+            padding: 8px 15px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 20px;
+            margin-top: 10px;
+            align-self: flex-start;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+        
+        .price-highlight {
+            color: #00ff9d;
+            font-weight: bold;
+        }
+        
+        /* Footer */
+        footer {
+            text-align: center;
+            padding: 30px;
+            margin-top: 50px;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        .contact-info {
+            margin-bottom: 20px;
+        }
+        
+        .contact-info h3 {
+            margin-bottom: 15px;
+            font-size: 1.5rem;
+            color: #ffffff;
+        }
+        
+        .contact-info p {
+            color: #cccccc;
+            margin-bottom: 20px;
+            max-width: 500px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+        
+        .whatsapp-btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            background: #25D366;
+            color: white;
+            padding: 12px 25px;
+            border-radius: 30px;
+            text-decoration: none;
+            font-weight: bold;
+            margin-top: 10px;
+            transition: all 0.3s;
+            box-shadow: 0 5px 15px rgba(37, 211, 102, 0.3);
+        }
+        
+        .whatsapp-btn:hover {
+            background: #128C7E;
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(37, 211, 102, 0.4);
+        }
+        
+        .whatsapp-btn i {
+            margin-right: 10px;
+            font-size: 1.2rem;
+        }
+        
+        .copyright {
+            margin-top: 20px;
+            color: #888;
+            font-size: 0.9rem;
+        }
+        
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .products-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            h1 {
+                font-size: 2rem;
+            }
+            
+            .tagline {
+                font-size: 1rem;
+            }
+            
+            .product-card {
+                max-width: 400px;
+                margin: 0 auto;
+            }
+        }
+        
+        /* Decorative Elements */
+        .divider {
+            height: 1px;
+            background: linear-gradient(to right, transparent, rgba(255, 255, 255, 0.2), transparent);
+            margin: 40px 0;
+        }
+        
+        .featured-badge {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            background: #fff;
+            color: #000;
+            padding: 5px 10px;
+            border-radius: 20px;
+            font-weight: bold;
+            font-size: 0.8rem;
+        }
+        
+        /* Animation */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .product-card {
+            animation: fadeIn 0.5s ease-out forwards;
+        }
+        
+        .product-card:nth-child(1) { animation-delay: 0.1s; }
+        .product-card:nth-child(2) { animation-delay: 0.2s; }
+        .product-card:nth-child(3) { animation-delay: 0.3s; }
+        .product-card:nth-child(4) { animation-delay: 0.4s; }
+        .product-card:nth-child(5) { animation-delay: 0.5s; }
+        .product-card:nth-child(6) { animation-delay: 0.6s; }
+        .product-card:nth-child(7) { animation-delay: 0.7s; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <img src="https://files.cloudkuimages.guru/images/l3qFPQo8.jpg" alt="Logo Jasa" class="logo">
+            <h1>Jasa Gaming & Lainnya</h1>
+            <p class="tagline">Layanan profesional untuk kebutuhan gaming dan lainnya dengan kualitas terbaik</p>
+        </header>
+        
+        <div class="products-grid">
+            <div class="product-card">
+                <img src="https://files.cloudkuimages.guru/images/Nv2EpKVh.jpg" alt="Joki Rank" class="product-image">
+                <div class="product-info">
+                    <h3 class="product-title">Joki Rank</h3>
+                    <p class="product-description">Layanan joki rank profesional untuk meningkatkan rank game Anda dengan cepat dan aman. Dijamin aman dan terpercaya.</p>
+                    <span class="product-price">Hubungi untuk harga</span>
+                </div>
+            </div>
+            
+            <div class="product-card">
+                <img src="https://files.cloudkuimages.guru/images/sH27RWfn.jpg" alt="Joki GB Rank" class="product-image">
+                <div class="product-info">
+                    <h3 class="product-title">Joki GB Rank</h3>
+                    <p class="product-description">Layanan joki rank untuk mode Global dengan jaminan kualitas dan keamanan akun. Hasil maksimal dan proses cepat.</p>
+                    <span class="product-price">Hubungi untuk harga</span>
+                </div>
+            </div>
+            
+            <div class="product-card">
+                <img src="https://files.cloudkuimages.guru/images/Fu9PBkMA.jpg" alt="Akun Rank VS Bot" class="product-image">
+                <div class="product-info">
+                    <h3 class="product-title">Akun Rank VS Bot</h3>
+                    <p class="product-description">Akun khusus untuk melawan bot dengan berbagai level rank sesuai kebutuhan Anda. Siap pakai dan terjamin.</p>
+                    <span class="product-price">Harga: <span class="price-highlight">Rp 4.000</span></span>
+                </div>
+            </div>
+            
+            <div class="product-card">
+                <img src="https://files.catbox.moe/133dmn.jpg" alt="Tutor Bug Indo/Malay" class="product-image">
+                <div class="product-info">
+                    <h3 class="product-title">Tutor Bug Indo/Malay</h3>
+                    <p class="product-description">Panduan lengkap bug Indonesia/Malaysia untuk melawan bot dan room wanggi. Tutorial detail dan mudah dipahami.</p>
+                    <span class="product-price">Harga: <span class="price-highlight">Rp 15.000 - 35.000</span></span>
+                </div>
+            </div>
+            
+            <div class="product-card">
+                <img src="https://files.cloudkuimages.guru/images/GzSykIsq.jpg" alt="Jasa Ban WA" class="product-image">
+                <div class="product-info">
+                    <h3 class="product-title">Jasa Ban WA / Tutor Ban WA</h3>
+                    <p class="product-description">Layanan untuk membanned akun WhatsApp dengan jaminan keberhasilan. Juga tersedia tutorial untuk melakukannya sendiri.</p>
+                    <span class="product-price">Harga: <span class="price-highlight">Rp 5.000 - 20.000</span></span>
+                </div>
+            </div>
+            
+            <div class="product-card">
+                <img src="https://files.cloudkuimages.guru/images/O5lJbk92.jpg" alt="Beli Panel Bot" class="product-image">
+                <div class="product-info">
+                    <h3 class="product-title">Beli Panel Bot / Join SelerBot</h3>
+                    <p class="product-description">Panel bot berkualitas tinggi dengan fitur lengkap untuk berbagai kebutuhan. Juga tersedia opsi join seler bot.</p>
+                    <span class="product-price">Harga: <span class="price-highlight">Rp 2.000 - 7.000</span></span>
+                </div>
+            </div>
+            
+            <div class="product-card">
+                <img src="https://files.catbox.moe/1gv0d5.jpeg" alt="SC Bot Bug Kyzen/Join Seler" class="product-image">
+                <div class="product-info">
+                    <h3 class="product-title">SC Bot Bug Kyzen / Join Seler</h3>
+                    <p class="product-description">Source code bot bug Kyzen dan join seler untuk keperluan khusus. Dijamin bekerja dan update terbaru.</p>
+                    <span class="product-price">Harga: <span class="price-highlight">Rp 4.000 - 15.000</span></span>
+                </div>
+            </div>
+        </div>
+        
+        <div class="divider"></div>
+        
+        <footer>
+            <div class="contact-info">
+                <h3>Hubungi Kami</h3>
+                <p>Untuk informasi lebih lanjut, pertanyaan, dan pemesanan, silahkan hubungi kami melalui WhatsApp. Kami siap melayani Anda 24/7.</p>
+                <a href="https://wa.me/62895370550176?text=Halo,%20saya%20ingin%20bertanya%20tentang%20layanan%20Anda" class="whatsapp-btn">
+                    <i class="fab fa-whatsapp"></i> Hubungi via WhatsApp
+                </a>
+            </div>
+            <div class="copyright">
+                &copy; 2023 Jasa Gaming & Lainnya. All Rights Reserved.
+            </div>
+        </footer>
+    </div>
+
+    <script>
+        // Animasi untuk elemen product card
+        document.addEventListener('DOMContentLoaded', function() {
+            const productCards = document.querySelectorAll('.product-card');
+            
+            productCards.forEach(card => {
+                card.addEventListener('mouseenter', () => {
+                    card.querySelector('.product-price').style.background = 'rgba(255, 255, 255, 0.15)';
+                });
+                
+                card.addEventListener('mouseleave', () => {
+                    card.querySelector('.product-price').style.background = 'rgba(255, 255, 255, 0.1)';
+                });
+            });
+            
+            // Animasi scroll halus
+            document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+                anchor.addEventListener('click', function (e) {
+                    e.preventDefault();
+                    
+                    document.querySelector(this.getAttribute('href')).scrollIntoView({
+                        behavior: 'smooth'
+                    });
+                });
+            });
+        });
+    </script>
+</body>
+</html>
